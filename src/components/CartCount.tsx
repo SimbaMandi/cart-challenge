@@ -1,5 +1,9 @@
+import { useCartStore } from "../store/cartStore";
+
 const CartCount = () => {
-  return <p>0 items in cart</p>;
+  const items = useCartStore((state) => state.items);
+
+  return <p>{items.length} items in cart</p>;
 };
 
 export default CartCount;
