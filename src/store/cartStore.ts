@@ -6,7 +6,7 @@ type CartState = {
   items: Product[];
   fetchCart: () => Promise<void>;
   addItem: (product: Product) => Promise<void>;
-  clearCart: () => void;
+  clearCart: () => Promise<void>;
 };
 
 export const useCartStore = create<CartState>()((set) => ({
@@ -30,5 +30,12 @@ export const useCartStore = create<CartState>()((set) => ({
       console.error("Could not add the item", error);
     }
   },
-  clearCart: () => set({ items: [] }),
+  clearCart: async () => {
+    try {
+      await api.delete("/cart-items");
+      set({ items: [] });
+    } catch (error) {
+      console.error("Could not clear the cart", error);
+    }
+  },
 }));
