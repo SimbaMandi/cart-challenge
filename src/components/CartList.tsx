@@ -3,6 +3,7 @@ import { useCartStore } from "../store/cartStore";
 const CartList = () => {
   const items = useCartStore((state) => state.items);
   const total = items.reduce((sum, item) => sum + item.price, 0);
+  const clearCart = useCartStore((state) => state.clearCart);
 
   return (
     <>
@@ -18,6 +19,9 @@ const CartList = () => {
         )}
       </ul>
       <p>Total: ${total}</p>
+      <button onClick={clearCart} disabled={items.length === 0}>
+  Clear cart
+</button>
     </>
   );
 };
