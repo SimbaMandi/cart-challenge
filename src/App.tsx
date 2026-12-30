@@ -6,7 +6,7 @@ const App = () => {
   return (
     <div className="min-h-screen bg-gray-100 px-6 py-10 text-gray-800">
       <div className="mx-auto max-w-6xl">
-        <h1 className="mb-8 text-3xl font-bold">Shop</h1>
+        <h1 className="-mt-4 mb-6 text-lg font-bold">Shop</h1>
 
         <div className="grid items-start gap-10 lg:grid-cols-[2fr_1fr]">
           <ProductList />
