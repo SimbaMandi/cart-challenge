@@ -3,7 +3,7 @@ import AddToCartButton from "./AddToCartButton";
 
 const ProductList = () => {
   return (
-    <ul className="grid gap-6 sm:grid-cols-2">
+    <ul className="grid gap-10 sm:grid-cols-2">
       {PRODUCTS.map((product) => (
         <li key={product.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white">
           <img src={product.image} alt={product.name} className="aspect-4/3 w-full object-cover" />
