@@ -13,19 +13,27 @@ const CartList = () => {
 
   return (
     <>
-      <ul>
+      <ul className="my-4 divide-y divide-gray-200">
         {items.length === 0 ? (
-          <li>Your cart is empty</li>
+          <li className="py-2 text-gray-500">Your cart is empty</li>
         ) : (
           items.map((item, index) => (
-            <li key={index}>
-              {item.name}, ${item.price}
+            <li key={index} className="flex justify-between py-2">
+              <span>{item.name}</span>
+              <span>${item.price}</span>
             </li>
           ))
         )}
       </ul>
-      <p>Total: ${total}</p>
-      <button onClick={clearCart} disabled={items.length === 0}>
+      <p className="flex justify-between border-t pt-3 text-lg font-bold">
+        <span>Total</span>
+        <span>${total}</span>
+      </p>
+      <button
+        onClick={clearCart}
+        disabled={items.length === 0}
+        className="mx-auto mt-4 block rounded-lg border border-amber-600 bg-orange-50 px-8 py-2 font-medium text-gray-800 hover:bg-orange-100 disabled:cursor-not-allowed disabled:opacity-40"
+      >
         Clear cart
       </button>
     </>
