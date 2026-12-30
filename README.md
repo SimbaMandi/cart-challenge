@@ -1,75 +1,63 @@
-# React + TypeScript + Vite
+# Cart Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a small shop with a shopping cart. The goal of the challenge was to let separate components (the product list, the cart count and the cart list) share one Zustand store. You can add products to the cart, see the count and total, and clear the cart. For the bonus, the cart is saved in PostgreSQL, so it is still there after a page refresh.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Four products. I Added a the fourth to practice
+- One Zustand store shared by separate components
+- Cart total and **Clear cart** button
+- Saved cart, using an Express and Prisma API
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, TypeScript, Vite, Zustand, Axios and Tailwind CSS.
 
-## Expanding the ESLint configuration
+## Running the project
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+The API must be running first: [cart-challenge-api](https://github.com/SimbaMandi/cart-challenge-api).
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/SimbaMandi/cart-challenge.git
+cd cart-challenge
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Create a `.env` file in the main folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+VITE_API_URL="http://localhost:3000"
 ```
+
+Then start the app and open `http://localhost:5173`:
+
+```bash
+npm run dev
+```
+
+## Why I added Tailwind CSS
+
+Tailwind was not part of this challenge. I added it at the end because I wanted to keep practising what I had learnt in earlier lessons, and to make the app look nicer.
+
+## Why I added pictures
+
+Pictures were not part of this challenge. I added them at the end because I wanted to show the four products as cards with a better design, and to make the shop look nicer.
+
+## Problems I had
+
+| Problem | What I learnt |
+|---|---|
+| I added frontend files to the API folder by mistake | Check the folder name and terminal path before working |
+| The build passed although `.env` was missing | A passing build does not prove the app is set up correctly |
+| I opened a pull request but did not merge it, so files were missing from `main` | Merge, pull, then check the log before moving on |
+| The **Add to Cart** buttons did nothing | The API has to be running for items to be saved |
+
+## Limitations
+
+- There is no login, so this is for local use only.
+- Everyone using the same API shares one cart.
+- Prices are sent from the browser. A real shop must look them up on the server.
+
+## Credits
+
+Product photos are from Pixabay.
